@@ -214,7 +214,7 @@ Hop 6: 风险预案    → "如果计划 A 不行，Plan B 是什么？"
 
 ```bash
 # 克隆项目
-git clone https://github.com/yourusername/career-prophet-agent.git
+git clone https://github.com/JASON520-design/career-prophet-agent.git
 cd career-prophet-agent
 
 # 安装依赖
