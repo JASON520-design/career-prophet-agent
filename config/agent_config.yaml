@@ -1,0 +1,59 @@
+# Career Prophet Agent Configuration
+# =====================================
+# Multi-agent career guidance system powered by Xiaomi LLM
+
+system:
+  name: "Career Prophet (职途先知)"
+  version: "1.0.0"
+  description: "AI-powered career guidance for university students"
+
+llm:
+  provider: "xiaomi"
+  model: "xiaomi-mixtral-8x7b"
+  endpoint: "${XIAOMI_LLM_ENDPOINT}"
+  api_key: "${XIAOMI_LLM_API_KEY}"
+  max_retries: 3
+  timeout_seconds: 120
+
+agents:
+  industry_analyst:
+    enabled: true
+    temperature: 0.2
+    max_tokens: 4096
+    description: "Phase 1 - Job market trend analysis"
+
+  skill_decomposer:
+    enabled: true
+    temperature: 0.3
+    max_tokens: 4096
+    description: "Phase 2 - Role capability reverse-engineering"
+
+  path_planner:
+    enabled: true
+    temperature: 0.5
+    max_tokens: 8192
+    description: "Phase 3 - Long-chain reasoning for personalized path planning"
+    reasoning_hops: 6
+    chain_type: "sequential"
+
+  job_matcher:
+    enabled: true
+    temperature: 0.2
+    max_tokens: 4096
+    description: "Phase 4 - Real-time job matching"
+
+pipeline:
+  mode: "sequential"
+  checkpoint_enabled: true
+  max_roles_to_analyze: 3
+  token_budget_per_request: 50000
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins: ["*"]
+
+monitoring:
+  log_level: "INFO"
+  metrics_enabled: true
+  daily_token_limit: 5000000  # 5M tokens per day budget
