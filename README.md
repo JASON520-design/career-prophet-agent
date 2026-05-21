@@ -4,7 +4,7 @@
 
 # 职途先知 (Career Prophet)
 
-### 基于小米大模型的多智能体协作式大学生职业规划 AI Agent
+### 基于大模型的多智能体协作式大学生职业规划 AI Agent
 
 [![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi)](https://fastapi.tiangolo.com)
